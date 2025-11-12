@@ -1,0 +1,129 @@
+/* === Sidebar Base Styles === */
+#sidebar {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: width;
+}
+
+#mainContent,
+header {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: margin-left;
+}
+
+/* === Desktop: Collapsed State === */
+#sidebar.collapsed {
+  width: 5rem; /* 80px */
+}
+
+#sidebar.collapsed .sidebar-text {
+  opacity: 0;
+  width: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#sidebar.collapsed .nav-item {
+  justify-content: center;
+}
+
+#sidebar.collapsed .nav-icon {
+  margin-right: 0;
+}
+
+/* === Mobile: Off-canvas State === */
+@media (max-width: 767px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  #sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  #mainContent {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  /* Mobile overlay */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0s 0.3s;
+  }
+
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  /* Prevent body scroll when sidebar is open on mobile */
+  body.sidebar-open {
+    overflow: hidden;
+  }
+}
+
+/* === Tooltip Styles === */
+.sidebar-tooltip {
+  position: absolute;
+  left: 5.5rem; /* 88px, position right of collapsed sidebar */
+  top: 50%;
+  transform: translateY(-50%) scale(0.95);
+  background: #1f2937; /* gray-800 */
+  color: #f9fafb; /* gray-50 */
+  padding: 0.5rem 1rem; /* 8px 16px */
+  border-radius: 0.5rem; /* 8px */
+  white-space: nowrap;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Arrow for the tooltip */
+.sidebar-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: #1f2937; /* gray-800 */
+}
+
+/* Show tooltip on hover when sidebar is collapsed */
+#sidebar.collapsed .nav-item:hover .sidebar-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Hide tooltips on expanded sidebar */
+#sidebar:not(.collapsed) .sidebar-tooltip {
+  display: none;
+}
+
+/* Hide tooltips on mobile */
+@media (max-width: 767px) {
+  .sidebar-tooltip {
+    display: none !important;
+  }
+}
